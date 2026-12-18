@@ -20,6 +20,17 @@ if ("${CMAKE_C_COMPILER_ID}" STREQUAL "Clang")
     if (K4A_WARNINGS_AS_ERRORS)
         add_compile_options("-Werror")
     endif()
+
+    # Windows exploit mitigations. ASLR, high-entropy ASLR and DEP are on by default with
+    # lld; Control Flow Guard has to be requested. The official 1.4.2 binaries shipped without it.
+    # It needs runtime support code from the C runtime (present in MSVC and llvm-mingw, missing
+    # from the mingw-w64 runtime bundled with Zig 0.17: link fails on __guard_dispatch_icall_dummy),
+    # so it is opt-in.
+    option(K4A_CONTROL_FLOW_GUARD "Build with Windows Control Flow Guard" OFF)
+    if (WIN32 AND K4A_CONTROL_FLOW_GUARD)
+        add_compile_options("-mguard=cf")
+        add_link_options("-mguard=cf")
+    endif()
 elseif ("${CMAKE_C_COMPILER_ID}" STREQUAL "GNU")
     set(GNU_ALL_WARNINGS "-Wall" "-Wextra")
     list(APPEND GNU_ALL_WARNINGS "-Wno-missing-field-initializers") # Allow c structs without all fields initialized

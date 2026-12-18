@@ -40,6 +40,7 @@ if (NOT TARGET turbojpeg-static)
                 -DCMAKE_C_COMPILER=${CMAKE_C_COMPILER}
                 -DCMAKE_AR=${CMAKE_AR} -DCMAKE_RANLIB=${CMAKE_RANLIB}
                 -DCMAKE_BUILD_TYPE=Release
+                -DCMAKE_C_FLAGS=${CMAKE_C_FLAGS}
                 -DCMAKE_INSTALL_PREFIX=${LJT_INSTALL}
                 -DCMAKE_INSTALL_LIBDIR=lib
                 -DCMAKE_POSITION_INDEPENDENT_CODE=ON

@@ -1,3 +1,29 @@
+# Azure Kinect Sensor SDK, modernized for Windows 11
+
+> **Unofficial.** A rebuild of Microsoft's [Azure Kinect Sensor SDK](https://github.com/microsoft/Azure-Kinect-Sensor-SDK)
+> v1.4.2 (archived) with a current toolchain and updated libraries. Not affiliated with or endorsed by Microsoft.
+> Original code © Microsoft, MIT license (see [LICENSE](LICENSE)); my changes are under the same license.
+
+**What's different**
+- Builds with **CMake 4 + Ninja + Clang 22** (via Zig, mingw-w64 ABI). The original only builds with VS 2017/2019 and fails on CMake 4.
+- **No admin rights or system installs** needed to build; no Visual C++ redistributable needed to run.
+- **9 bundled libraries updated**, including fixes for CVE-2019-11834/11835 (cJSON) and CVE-2021-3405/CVE-2023-52339 (libebml).
+- **Drop-in**: `k4a.dll` / `k4arecord.dll` export the same 65 / 40 functions; recordings are the same `.mkv` format.
+- **Viewer follows Windows display scaling** (GLFW 3.4).
+- **Working Python package** (`k4a` 0.0.2, ctypes), tested on a real device.
+- Same performance as the original (benchmarks in [docs/MODERNIZATION.md](docs/MODERNIZATION.md#4-benchmarks-old-vs-new-same-pc-same-device-same-scene)).
+
+**Depth engine:** `depthengine_2_0.dll` is Microsoft's closed-source binary and is **not** in this repo or the release.
+Install the official SDK 1.4.2, then run `scripts/modern-package/get-depthengine.ps1` (checks Microsoft's signature, copies it locally).
+The firmware image (`firmware/*.bin`) is also left out; get it from the official SDK.
+
+**Build, usage, benchmarks and known limits:** [docs/MODERNIZATION.md](docs/MODERNIZATION.md).
+Research notes, sensor specs and test scripts: [azure-kinect-research](https://github.com/Darshan-Paudel09/azure-kinect-research).
+
+---
+
+*Original upstream README follows.*
+
 # Azure Kinect SDK (K4A)
 
 Welcome to the Azure Kinect Sensor SDK! We hope you can use it to build many great applications and participate in the project. Don't be shy to ask questions, and provide feedback. See [Azure.com/Kinect](https://Azure.com/kinect) for device

@@ -30,7 +30,7 @@ install(
         tools
 )
 
-if ("${CMAKE_SYSTEM_NAME}" STREQUAL "Windows")
+if (MSVC) # PDB files only exist with the Microsoft toolchain
     install(
         FILES
             $<TARGET_PDB_FILE:k4arecorder>

@@ -18,18 +18,24 @@ endif()
 
 
 if ("${CMAKE_SYSTEM_NAME}" STREQUAL "Windows")
+    # libusb 1.0.29 file layout (poll_windows.c and windows_nt_common.c no longer exist)
     target_sources(LibUSB PRIVATE
-        "${CMAKE_CURRENT_SOURCE_DIR}/src/libusb/os/poll_windows.c"
+        "${CMAKE_CURRENT_SOURCE_DIR}/src/libusb/os/events_windows.c"
         "${CMAKE_CURRENT_SOURCE_DIR}/src/libusb/os/threads_windows.c"
-        "${CMAKE_CURRENT_SOURCE_DIR}/src/libusb/os/windows_nt_common.c"
+        "${CMAKE_CURRENT_SOURCE_DIR}/src/libusb/os/windows_common.c"
         "${CMAKE_CURRENT_SOURCE_DIR}/src/libusb/os/windows_usbdk.c"
         "${CMAKE_CURRENT_SOURCE_DIR}/src/libusb/os/windows_winusb.c")
 
-    target_include_directories(LibUSB PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src/msvc)
+    # Target Windows 10 APIs (the original build still targeted Windows XP, 0x0501)
+    target_compile_definitions(LibUSB PRIVATE "_LIB" "_CRT_SECURE_NO_WARNINGS" "WINVER=0x0A00" "_WIN32_WINNT=0x0A00")
 
-    target_compile_definitions(LibUSB PRIVATE "_LIB" "_CRT_SECURE_NO_WARNINGS" "WINVER=0x0501" "_WIN32_WINNT=0x0501")
-
-    target_compile_options(LibUSB PRIVATE "/source-charset:utf-8")
+    if ("${CMAKE_C_COMPILER_ID}" STREQUAL "MSVC")
+        target_include_directories(LibUSB PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src/msvc)
+        target_compile_options(LibUSB PRIVATE "/source-charset:utf-8")
+    else()
+        target_include_directories(LibUSB PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/config_windows_gnu)
+        target_compile_options(LibUSB PRIVATE "-w")
+    endif()
 
 elseif("${CMAKE_SYSTEM_NAME}" STREQUAL "Linux")
     target_sources(LibUSB PRIVATE

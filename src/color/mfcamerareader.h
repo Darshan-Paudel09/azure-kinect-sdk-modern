@@ -20,7 +20,11 @@
 #include <devpropdef.h>
 
 // WRL
+#ifdef _MSC_VER
 #include <wrl.h>
+#else
+#include "wrl_compat.h" // WRL pieces and capture-metadata definitions missing from mingw-w64
+#endif
 
 // k4a
 #include <k4a/k4atypes.h>
@@ -147,9 +151,9 @@ private:
     k4a_result_t CreateImage(CFrameContext *pFrameContext, k4a_image_t *image);
     k4a_result_t CreateImageCopy(CFrameContext *pFrameContext, k4a_image_t *image);
 
-    LONG CMFCameraReader::MapK4aExposureToMf(int K4aExposure);
+    LONG MapK4aExposureToMf(int K4aExposure);
 
-    LONG CMFCameraReader::MapMfExponentToK4a(LONG MfExponent);
+    LONG MapMfExponentToK4a(LONG MfExponent);
 
 private:
     Microsoft::WRL::Wrappers::SRWLock m_lock;

@@ -555,7 +555,7 @@ static k4a_result_t transformation_allocate_xy_tables(const k4a_calibration_t *c
         return K4A_RESULT_FAILED;
     }
 
-#ifdef _MSC_VER
+#ifdef _WIN32
     *buffer = _aligned_malloc(xy_tables_data_size * sizeof(float), 16);
 #else
     *buffer = aligned_alloc(16, xy_tables_data_size * sizeof(float));
@@ -651,7 +651,7 @@ void transformation_destroy(k4a_transformation_t transformation_handle)
 
     if (transformation_context->memory_depth_camera_xy_tables != 0)
     {
-#ifdef _MSC_VER
+#ifdef _WIN32
         _aligned_free(transformation_context->memory_depth_camera_xy_tables);
 #else
         free(transformation_context->memory_depth_camera_xy_tables);
@@ -659,7 +659,7 @@ void transformation_destroy(k4a_transformation_t transformation_handle)
     }
     if (transformation_context->memory_color_camera_xy_tables != 0)
     {
-#ifdef _MSC_VER
+#ifdef _WIN32
         _aligned_free(transformation_context->memory_color_camera_xy_tables);
 #else
         free(transformation_context->memory_color_camera_xy_tables);

@@ -13,7 +13,9 @@
 #include <stdlib.h>
 #include <assert.h>
 
-#ifndef _WIN32
+#ifdef _WIN32
+#include <windows.h> // QueryPerformanceCounter (MSVC pulled this in indirectly)
+#else
 #include <time.h>
 #endif
 

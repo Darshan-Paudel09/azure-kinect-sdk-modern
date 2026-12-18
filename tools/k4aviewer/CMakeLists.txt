@@ -78,7 +78,7 @@ if (${CMAKE_SYSTEM_NAME} STREQUAL "Windows")
 
     list(APPEND EXTERNAL_LIBRARIES
         setupapi.lib
-        pathcch.lib
+        k4a::pathcch
         Shlwapi.lib
     )
 else()
@@ -116,7 +116,7 @@ install(
         tools
 )
 
-if ("${CMAKE_SYSTEM_NAME}" STREQUAL "Windows")
+if (MSVC) # PDB files only exist with the Microsoft toolchain
     install(
         FILES
             $<TARGET_PDB_FILE:k4aviewer>

@@ -18,11 +18,11 @@
 extern "C" {
 #endif
 
-#ifndef FORCEINLINE
+#ifndef K4A_FORCEINLINE
 #ifdef _MSC_VER
-#define FORCEINLINE inline __forceinline
+#define K4A_FORCEINLINE inline __forceinline
 #else
-#define FORCEINLINE inline __attribute__((always_inline))
+#define K4A_FORCEINLINE inline __attribute__((always_inline))
 #endif
 #endif
 
@@ -59,7 +59,7 @@ k4a_result_t logger_register_message_callback(k4a_logging_message_cb_t *message_
 
 void logger_log(k4a_log_level_t level, const char *file, const int line, const char *format, ...);
 
-FORCEINLINE k4a_result_t
+K4A_FORCEINLINE k4a_result_t
 TraceError(k4a_result_t result, const char *szCall, const char *szFile, int line, const char *szFunction)
 {
     if (K4A_FAILED(result))
@@ -68,7 +68,7 @@ TraceError(k4a_result_t result, const char *szCall, const char *szFile, int line
     }
     return result;
 }
-FORCEINLINE k4a_buffer_result_t
+K4A_FORCEINLINE k4a_buffer_result_t
 TraceBufferError(k4a_buffer_result_t result, const char *szCall, const char *szFile, int line, const char *szFunction)
 {
     if (result == K4A_BUFFER_RESULT_FAILED)
@@ -77,7 +77,7 @@ TraceBufferError(k4a_buffer_result_t result, const char *szCall, const char *szF
     }
     return result;
 }
-FORCEINLINE k4a_wait_result_t
+K4A_FORCEINLINE k4a_wait_result_t
 TraceWaitError(k4a_wait_result_t result, const char *szCall, const char *szFile, int line, const char *szFunction)
 {
     if (result == K4A_WAIT_RESULT_FAILED)
@@ -87,7 +87,7 @@ TraceWaitError(k4a_wait_result_t result, const char *szCall, const char *szFile,
     return result;
 }
 
-FORCEINLINE k4a_result_t TraceReturn(k4a_result_t result, const char *szFile, int line, const char *szFunction)
+K4A_FORCEINLINE k4a_result_t TraceReturn(k4a_result_t result, const char *szFile, int line, const char *szFunction)
 {
     if (K4A_FAILED(result))
     {
@@ -100,7 +100,7 @@ FORCEINLINE k4a_result_t TraceReturn(k4a_result_t result, const char *szFile, in
     return result;
 }
 
-FORCEINLINE void TraceArg(int result, const char *szFile, int line, const char *szFunction, const char *szExpression)
+K4A_FORCEINLINE void TraceArg(int result, const char *szFile, int line, const char *szFunction, const char *szExpression)
 {
     if (!result)
     {
@@ -108,7 +108,7 @@ FORCEINLINE void TraceArg(int result, const char *szFile, int line, const char *
     }
 }
 
-FORCEINLINE void TraceInvalidHandle(int result,
+K4A_FORCEINLINE void TraceInvalidHandle(int result,
                                     const char *szFile,
                                     int line,
                                     const char *szFunction,
@@ -205,17 +205,17 @@ FORCEINLINE void TraceInvalidHandle(int result,
 
 // Logs a message
 #define LOG_TRACE(message, ...)                                                                                        \
-    logger_log(K4A_LOG_LEVEL_TRACE, __FILE__, __LINE__, "%s(). " message, __func__, __VA_ARGS__)
+    logger_log(K4A_LOG_LEVEL_TRACE, __FILE__, __LINE__, "%s(). " message, __func__, ##__VA_ARGS__)
 #define LOG_INFO(message, ...)                                                                                         \
-    logger_log(K4A_LOG_LEVEL_INFO, __FILE__, __LINE__, "%s(). " message, __func__, __VA_ARGS__)
+    logger_log(K4A_LOG_LEVEL_INFO, __FILE__, __LINE__, "%s(). " message, __func__, ##__VA_ARGS__)
 #define LOG_WARNING(message, ...)                                                                                      \
-    logger_log(K4A_LOG_LEVEL_WARNING, __FILE__, __LINE__, "%s(). " message, __func__, __VA_ARGS__)
+    logger_log(K4A_LOG_LEVEL_WARNING, __FILE__, __LINE__, "%s(). " message, __func__, ##__VA_ARGS__)
 #define LOG_ERROR(message, ...)                                                                                        \
-    logger_log(K4A_LOG_LEVEL_ERROR, __FILE__, __LINE__, "%s(). " message, __func__, __VA_ARGS__)
+    logger_log(K4A_LOG_LEVEL_ERROR, __FILE__, __LINE__, "%s(). " message, __func__, ##__VA_ARGS__)
 #define LOG_CRITICAL(message, ...)                                                                                     \
-    logger_log(K4A_LOG_LEVEL_CRITICAL, __FILE__, __LINE__, "%s(). " message, __func__, __VA_ARGS__)
+    logger_log(K4A_LOG_LEVEL_CRITICAL, __FILE__, __LINE__, "%s(). " message, __func__, ##__VA_ARGS__)
 #define LOG_HANDLE(message, ...)                                                                                       \
-    logger_log(K4A_LOG_LEVEL_TRACE, __FILE__, __LINE__, "%s(). " message, __func__, __VA_ARGS__)
+    logger_log(K4A_LOG_LEVEL_TRACE, __FILE__, __LINE__, "%s(). " message, __func__, ##__VA_ARGS__)
 
 #ifdef __cplusplus
 }

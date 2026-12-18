@@ -13,6 +13,8 @@ if (NOT TARGET matroska)
     set(Ebml_DIR "${CMAKE_CURRENT_LIST_DIR}")
 
     add_subdirectory(src EXCLUDE_FROM_ALL)
+    # same for matroska_export.h
+    target_include_directories(matroska PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}/src>)
 else()
     message(STATUS "matroska is already a target. Skipping adding it twice")
 endif()

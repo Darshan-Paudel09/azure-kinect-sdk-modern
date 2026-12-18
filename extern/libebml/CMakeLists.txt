@@ -8,8 +8,12 @@ if (NOT TARGET ebml)
     endif()
 
     add_subdirectory(src EXCLUDE_FROM_ALL)
+    # libebml 1.4 generates ebml_export.h into its build folder but only exposes it to itself
+    target_include_directories(ebml PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}/src>)
 else()
     message(STATUS "ebml is already a target. Skipping adding it twice")
 endif()
 
 add_library(ebml::ebml ALIAS ebml)
+# libmatroska 1.7 links against the namespaced name
+add_library(EBML::ebml ALIAS ebml)

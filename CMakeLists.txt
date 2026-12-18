@@ -28,6 +28,7 @@ option(K4A_MTE_VERSION "Skip FW version check" OFF)
 option(K4A_SOURCE_LINK "Enable source linking on MSVC" OFF)
 
 include(GitCommands)
+include(PathCchImportLib)
 
 # Set the project version
 include(K4AProjectVersion)
@@ -45,6 +46,13 @@ set(CMAKE_C_STANDARD 99)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+
+# Keep the Windows DLL names identical to the official SDK (k4a.dll, k4arecord.dll) whatever
+# compiler is used, so existing programs and wrappers find them. GNU-style toolchains would
+# otherwise produce libk4a.dll.
+if (WIN32)
+    set(CMAKE_SHARED_LIBRARY_PREFIX "")
+endif()
 # Before CMake 3.14 setting CMAKE_POSITION_INDEPENDENT_CODE did not set the
 # "-pie" flag for GCC or Clang
 if("${CMAKE_VERSION}" VERSION_LESS "3.14.0")

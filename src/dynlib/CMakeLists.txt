@@ -4,7 +4,7 @@
 if (${CMAKE_SYSTEM_NAME} STREQUAL "Windows")
     set(DYNLIB_SRCS dynlib_windows.c)
     set(DYNLIB_DEPENDENCIES 
-        pathcch.lib)
+        k4a::pathcch)
 elseif (${CMAKE_SYSTEM_NAME} STREQUAL "Linux")
     set(DYNLIB_SRCS dynlib_linux.c)
 else()

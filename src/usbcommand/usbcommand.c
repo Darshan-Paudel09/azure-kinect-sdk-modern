@@ -18,7 +18,7 @@
 #define LIBUSB_API_VERSION 0
 #endif
 
-FORCEINLINE k4a_result_t
+K4A_FORCEINLINE k4a_result_t
 TraceLibUsbError(int err, const char *szCall, const char *szFile, int line, const char *szFunction)
 {
     k4a_result_t result = K4A_RESULT_SUCCEEDED;

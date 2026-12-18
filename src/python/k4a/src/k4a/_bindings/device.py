@@ -206,7 +206,7 @@ class Device:
                 _ctypes.byref(serial_number_size))
             
             if status_buffer == EBufferStatus.SUCCEEDED:
-                device._serial_number = str(serial_number_buffer.value)
+                device._serial_number = serial_number_buffer.value.decode('utf-8')
             else:
                 device._serial_number = str('')
             

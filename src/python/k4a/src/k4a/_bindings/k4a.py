@@ -33,6 +33,24 @@ try:
     _lib_dir = _os_path.join(_os_path.dirname(_os_path.dirname(__file__)), '_libs')
 
     if _IS_WINDOWS:
+        # The depth engine (depthengine_2_0.dll) is Microsoft's closed-source DLL and is not
+        # redistributed with this package. k4a.dll loads it at stream start from its own folder
+        # or from any folder added with os.add_dll_directory. Look for it in:
+        # _libs/, then %K4A_DEPTHENGINE_DIR%, then the official SDK 1.4.2 install.
+        import glob as _glob
+        import os as _os
+        _de_dirs = [_lib_dir,
+                    _os.environ.get('K4A_DEPTHENGINE_DIR', ''),
+                    _os_path.join(_os.environ.get('ProgramFiles', r'C:\Program Files'),
+                                  'Azure Kinect SDK v1.4.2', 'sdk', 'windows-desktop',
+                                  'amd64', 'release', 'bin')]
+        _de_dir = next((d for d in _de_dirs
+                        if d and _glob.glob(_os_path.join(d, 'depthengine_*.dll'))), None)
+        if _de_dir is None:
+            print('k4a: depthengine_2_0.dll not found (depth will not work). Install the '
+                  'Azure Kinect SDK 1.4.2 or set K4A_DEPTHENGINE_DIR to the folder that has it.')
+        elif _de_dir != _lib_dir:
+            _k4a_depthengine_dir = _os.add_dll_directory(_de_dir)  # keep the handle alive
         _k4a_lib = _ctypes.CDLL(_os_path.join(_lib_dir, 'k4a.dll'))
     else:
         _k4a_lib = _ctypes.CDLL(_os_path.join(_lib_dir, 'libk4a.so'))

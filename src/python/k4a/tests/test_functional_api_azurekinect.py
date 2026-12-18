@@ -1151,10 +1151,10 @@ class Test_Functional_API_Transformation_AzureKinect(unittest.TestCase):
 
     def test_functional_api_point_3d_to_point_3d(self):
 
-        for depth_mode in Test_Transformation_AzureKinect.depth_modes:
-            for color_resolution in Test_Transformation_AzureKinect.color_resolutions:
-                for source_camera in Test_Transformation_AzureKinect.calibration_types:
-                    for target_camera in Test_Transformation_AzureKinect.calibration_types:
+        for depth_mode in Test_Functional_API_Transformation_AzureKinect.depth_modes:
+            for color_resolution in Test_Functional_API_Transformation_AzureKinect.color_resolutions:
+                for source_camera in Test_Functional_API_Transformation_AzureKinect.calibration_types:
+                    for target_camera in Test_Functional_API_Transformation_AzureKinect.calibration_types:
                         with self.subTest(depth_mode = depth_mode, 
                             color_resolution = color_resolution,
                             source_camera = source_camera,
@@ -1180,10 +1180,10 @@ class Test_Functional_API_Transformation_AzureKinect(unittest.TestCase):
 
     def test_functional_api_pixel_2d_to_point_3d(self):
 
-        for depth_mode in Test_Transformation_AzureKinect.depth_modes:
-            for color_resolution in Test_Transformation_AzureKinect.color_resolutions:
-                for source_camera in Test_Transformation_AzureKinect.calibration_types:
-                    for target_camera in Test_Transformation_AzureKinect.calibration_types:
+        for depth_mode in Test_Functional_API_Transformation_AzureKinect.depth_modes:
+            for color_resolution in Test_Functional_API_Transformation_AzureKinect.color_resolutions:
+                for source_camera in Test_Functional_API_Transformation_AzureKinect.calibration_types:
+                    for target_camera in Test_Functional_API_Transformation_AzureKinect.calibration_types:
                         with self.subTest(depth_mode = depth_mode, 
                             color_resolution = color_resolution,
                             source_camera = source_camera,
@@ -1210,10 +1210,10 @@ class Test_Functional_API_Transformation_AzureKinect(unittest.TestCase):
 
     def test_functional_api_point_3d_to_pixel_2d(self):
 
-        for depth_mode in Test_Transformation_AzureKinect.depth_modes:
-            for color_resolution in Test_Transformation_AzureKinect.color_resolutions:
-                for source_camera in Test_Transformation_AzureKinect.calibration_types:
-                    for target_camera in Test_Transformation_AzureKinect.calibration_types:
+        for depth_mode in Test_Functional_API_Transformation_AzureKinect.depth_modes:
+            for color_resolution in Test_Functional_API_Transformation_AzureKinect.color_resolutions:
+                for source_camera in Test_Functional_API_Transformation_AzureKinect.calibration_types:
+                    for target_camera in Test_Functional_API_Transformation_AzureKinect.calibration_types:
                         with self.subTest(depth_mode = depth_mode, 
                             color_resolution = color_resolution,
                             source_camera = source_camera,
@@ -1238,10 +1238,10 @@ class Test_Functional_API_Transformation_AzureKinect(unittest.TestCase):
 
     def test_functional_api_pixel_2d_to_pixel_2d(self):
 
-        for depth_mode in Test_Transformation_AzureKinect.depth_modes:
-            for color_resolution in Test_Transformation_AzureKinect.color_resolutions:
-                for source_camera in Test_Transformation_AzureKinect.calibration_types:
-                    for target_camera in Test_Transformation_AzureKinect.calibration_types:
+        for depth_mode in Test_Functional_API_Transformation_AzureKinect.depth_modes:
+            for color_resolution in Test_Functional_API_Transformation_AzureKinect.color_resolutions:
+                for source_camera in Test_Functional_API_Transformation_AzureKinect.calibration_types:
+                    for target_camera in Test_Functional_API_Transformation_AzureKinect.calibration_types:
                         with self.subTest(depth_mode = depth_mode, 
                             color_resolution = color_resolution,
                             source_camera = source_camera,
@@ -1267,10 +1267,10 @@ class Test_Functional_API_Transformation_AzureKinect(unittest.TestCase):
     
     def test_functional_api_color_2d_to_depth_2d(self):
 
-        for depth_mode in Test_Transformation_AzureKinect.depth_modes[:4]:
-            for color_resolution in Test_Transformation_AzureKinect.color_resolutions:
-                for source_camera in Test_Transformation_AzureKinect.calibration_types:
-                    for target_camera in Test_Transformation_AzureKinect.calibration_types:
+        for depth_mode in Test_Functional_API_Transformation_AzureKinect.depth_modes[:4]:
+            for color_resolution in Test_Functional_API_Transformation_AzureKinect.color_resolutions:
+                for source_camera in Test_Functional_API_Transformation_AzureKinect.calibration_types:
+                    for target_camera in Test_Functional_API_Transformation_AzureKinect.calibration_types:
                         with self.subTest(depth_mode = depth_mode, 
                             color_resolution = color_resolution,
                             source_camera = source_camera,
@@ -1310,8 +1310,8 @@ class Test_Functional_API_Transformation_AzureKinect(unittest.TestCase):
 
     def test_functional_api_depth_image_to_color_camera(self):
 
-        for depth_mode in Test_Transformation_AzureKinect.depth_modes[:4]:
-            for color_resolution in Test_Transformation_AzureKinect.color_resolutions:
+        for depth_mode in Test_Functional_API_Transformation_AzureKinect.depth_modes[:4]:
+            for color_resolution in Test_Functional_API_Transformation_AzureKinect.color_resolutions:
                 with self.subTest(depth_mode = depth_mode, 
                     color_resolution = color_resolution):
 
@@ -1348,8 +1348,8 @@ class Test_Functional_API_Transformation_AzureKinect(unittest.TestCase):
 
     def test_functional_api_depth_image_to_color_camera_custom(self):
 
-        for depth_mode in Test_Transformation_AzureKinect.depth_modes[:4]:
-            for color_resolution in Test_Transformation_AzureKinect.color_resolutions:
+        for depth_mode in Test_Functional_API_Transformation_AzureKinect.depth_modes[:4]:
+            for color_resolution in Test_Functional_API_Transformation_AzureKinect.color_resolutions:
                 with self.subTest(depth_mode = depth_mode, 
                     color_resolution = color_resolution):
 
@@ -1399,8 +1399,8 @@ class Test_Functional_API_Transformation_AzureKinect(unittest.TestCase):
 
     def test_functional_api_color_image_to_depth_camera(self):
 
-        for depth_mode in Test_Transformation_AzureKinect.depth_modes[:4]:
-            for color_resolution in Test_Transformation_AzureKinect.color_resolutions:
+        for depth_mode in Test_Functional_API_Transformation_AzureKinect.depth_modes[:4]:
+            for color_resolution in Test_Functional_API_Transformation_AzureKinect.color_resolutions:
                 with self.subTest(depth_mode = depth_mode, 
                     color_resolution = color_resolution):
 
@@ -1439,8 +1439,8 @@ class Test_Functional_API_Transformation_AzureKinect(unittest.TestCase):
 
     def test_functional_api_depth_image_to_point_cloud(self):
 
-        for depth_mode in Test_Transformation_AzureKinect.depth_modes[:4]:
-            for color_resolution in Test_Transformation_AzureKinect.color_resolutions:
+        for depth_mode in Test_Functional_API_Transformation_AzureKinect.depth_modes[:4]:
+            for color_resolution in Test_Functional_API_Transformation_AzureKinect.color_resolutions:
                 with self.subTest(depth_mode = depth_mode, 
                     color_resolution = color_resolution):
 

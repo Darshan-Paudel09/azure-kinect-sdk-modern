@@ -14,8 +14,9 @@ if (NOT TARGET imgui)
         ${imguiextern_SOURCE_DIR}
         ${imguiextern_SOURCE_DIR}/examples
         ${imguiextern_SOURCE_DIR}/examples/libs/gl3w
-        ${imguiextern_SOURCE_DIR}/examples/libs/glfw/include
     )
+    # Use the GLFW we actually link (extern/glfw), not the 3.2 headers bundled with imgui.
+    target_link_libraries(imgui PUBLIC glfw)
 else()
     message(STATUS "imgui is already a target. Skipping adding it twice")
 endif()

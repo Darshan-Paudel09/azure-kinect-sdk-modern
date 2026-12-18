@@ -104,6 +104,9 @@ K4AViewer::K4AViewer(const K4AViewerArgs &args)
     glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 2);
     glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
 
+    // Let the window follow the display scaling (GLFW 3.3+).
+    glfwWindowHint(GLFW_SCALE_TO_MONITOR, GLFW_TRUE);
+
     m_window = glfwCreateWindow(1440, 900, "Azure Kinect Viewer", nullptr, nullptr);
     if (!m_window)
     {
@@ -137,9 +140,21 @@ K4AViewer::K4AViewer(const K4AViewerArgs &args)
     // Disable saving window layout
     ImGui::GetIO().IniFilename = nullptr;
 
-    if (args.HighDpi)
+    // Scale the UI to the display scaling. --HighDpi still forces at least 2x.
+    float contentScale = 1.0f;
+    float contentScaleY = 1.0f;
+    glfwGetWindowContentScale(m_window, &contentScale, &contentScaleY);
+    if (contentScale < 1.0f)
     {
-        SetHighDpi();
+        contentScale = 1.0f;
+    }
+    if (args.HighDpi && contentScale < HighDpiScaleFactor)
+    {
+        SetHighDpi(HighDpiScaleFactor, HighDpiScaleFactor / contentScale);
+    }
+    else if (contentScale > 1.01f)
+    {
+        SetHighDpi(contentScale, 1.0f);
     }
 
     const int audioInitStatus = K4AAudioManager::Instance().Initialize();
@@ -275,22 +290,22 @@ void K4AViewer::ShowMainMenuBar()
     }
 }
 
-void K4AViewer::SetHighDpi()
+void K4AViewer::SetHighDpi(float uiScale, float windowScale)
 {
-    ImGui::GetStyle().ScaleAllSizes(HighDpiScaleFactor);
+    ImGui::GetStyle().ScaleAllSizes(uiScale);
 
     // ImGui doesn't automatically scale fonts, so we have to do that ourselves
     //
     ImFontConfig fontConfig;
     constexpr float defaultFontSize = 13.0f;
-    fontConfig.SizePixels = defaultFontSize * HighDpiScaleFactor;
+    fontConfig.SizePixels = static_cast<float>(static_cast<int>(defaultFontSize * uiScale + 0.5f));
     ImGui::GetIO().Fonts->AddFontDefault(&fontConfig);
 
     int w;
     int h;
     glfwGetWindowSize(m_window, &w, &h);
-    w = static_cast<int>(w * HighDpiScaleFactor);
-    h = static_cast<int>(h * HighDpiScaleFactor);
+    w = static_cast<int>(w * windowScale);
+    h = static_cast<int>(h * windowScale);
     glfwSetWindowSize(m_window, w, h);
 }
 

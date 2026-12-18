@@ -39,7 +39,7 @@ public:
 private:
     void ShowMainMenuBar();
 
-    void SetHighDpi();
+    void SetHighDpi(float uiScale, float windowScale);
 
     void ShowErrorOverlay();
 
